@@ -30,7 +30,20 @@ Never assume or pick the items marked NOT DECIDED. Propose options with trade-of
 and wait for a decision. Record each decision in this table once it's approved.
 
 ## Current stage
-Project setup and discovery. Do not generate any Flutter application code yet.
+Flutter Android project initialized (2026-12-05). It is an empty shell:
+no features, screens or business logic yet.
+
+- Flutter 3.47.1 / Dart 3.13.1, created with the `--empty` template, Android only
+- Application ID: `in.teamkrushimitra.agriconnect` (final, do not change)
+- Kotlin package is written as `` `in`.teamkrushimitra.agriconnect `` because
+  `in` is a Kotlin keyword (generated correctly by Flutter)
+- Toolchain from the Flutter template: Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0,
+  compileSdk/targetSdk 36, minSdk 24
+- `flutter analyze` passes and the debug APK builds
+- No tests exist yet
+- Backend, database, API, auth and state management remain NOT DECIDED
+
+Do not add application features without an approved plan.
 
 ## Mandatory workflow (every significant task)
 1. Understand the requirement. Ask clarifying questions if anything is unclear.
