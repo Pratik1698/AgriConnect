@@ -1,0 +1,51 @@
+# ===== Secrets & credentials — NEVER commit =====
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*service-account*.json
+
+# ===== Machine-specific / personal =====
+local.properties
+.claude/settings.local.json
+
+# ===== Flutter / Dart build output & caches =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# ===== Android build output =====
+.gradle/
+.cxx/
+.externalNativeBuild/
+captures/
+*.iml
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ===== Obfuscation / symbol files (keep privately, not in Git) =====
+app.*.symbols
+app.*.map.json
+
+# ===== IDE (Android Studio / IntelliJ) =====
+.idea/
+*.iws
+*.ipr
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Logs =====
+*.log
