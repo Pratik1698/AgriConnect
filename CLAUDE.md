@@ -19,31 +19,45 @@ Expect varied digital literacy, low-end Android devices and unreliable rural int
 | Platform        | Android (first)             | Decided     |
 | IDE             | VS Code                     | Decided     |
 | Coding agent    | Claude Code                 | Decided     |
-| Version control | Git + GitHub                | Planned     |
-| Backend         | —                           | NOT DECIDED |
-| Database        | —                           | NOT DECIDED |
-| API design      | —                           | NOT DECIDED |
-| State mgmt      | —                           | NOT DECIDED |
-| Auth            | —                           | NOT DECIDED |
+| Version control | Git + GitHub (feature branches, PRs to `main`; see CONTRIBUTING.md) | Decided |
+| Architecture    | Feature-first; repository interfaces; go_router; gen-l10n | Decided |
+| State mgmt      | Riverpod 3 without code generation, automatic retry off | Decided |
+| Backend         | Supabase (hosted)           | Decided     |
+| Database        | Supabase Postgres with row-level security | Decided (schema not yet created) |
+| API design      | `supabase_flutter` client: PostgREST tables and SQL (RPC) functions | Decided |
+| Auth            | Supabase Auth with native Google Sign-In (`google_sign_in` 7, nonce check on) | Decided (not yet implemented) |
+| Session storage | Encrypted on device (`flutter_secure_storage`) | Decided |
+| Environments    | Existing Supabase project = production; separate dev project | Decided (dev project not yet created) |
+| Phone OTP / SMS provider | — (needed before phone numbers can be shown) | NOT DECIDED |
 
 Never assume or pick the items marked NOT DECIDED. Propose options with trade-offs
 and wait for a decision. Record each decision in this table once it's approved.
 
 ## Current stage
-Flutter Android project initialized (2026-12-05). It is an empty shell:
-no features, screens or business logic yet.
+Updated 2026-12-05. Phase 0 foundations are on `main`; Supabase Step 1 is on
+`feature/supabase-setup`.
 
-- Flutter 3.47.1 / Dart 3.13.1, created with the `--empty` template, Android only
+- Flutter 3.47.1 / Dart 3.13.1, Android only
 - Application ID: `in.teamkrushimitra.agriconnect` (final, do not change)
 - Kotlin package is written as `` `in`.teamkrushimitra.agriconnect `` because
   `in` is a Kotlin keyword (generated correctly by Flutter)
-- Toolchain from the Flutter template: Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0,
-  compileSdk/targetSdk 36, minSdk 24
-- `flutter analyze` passes and the debug APK builds
-- No tests exist yet
-- Backend, database, API, auth and state management remain NOT DECIDED
+- Toolchain: Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0, compileSdk 37 (required by
+  `flutter_secure_storage` 11), targetSdk 36, minSdk 24
+- `kotlin.incremental=false` in `android/gradle.properties` works around a
+  Windows cross-drive Kotlin build failure
+- Phase 0: localization (en, mr), theme, routing, shared state widgets,
+  Western-digit formatters
+- Supabase Step 1: `supabase_flutter` and `flutter_secure_storage`, validated
+  build configuration (`config/*.local.json`), encrypted session storage,
+  backups and device transfer disabled
+- Without a local config file the app runs with no backend
+- Not yet done: database migrations, sign-in screens, Google Cloud setup, the
+  dev Supabase project
+- Tests: format, analyze and `flutter test` pass; the debug and release APKs
+  build
 
 Do not add application features without an approved plan.
+Never connect a development build to the production project.
 
 ## Mandatory workflow (every significant task)
 1. Understand the requirement. Ask clarifying questions if anything is unclear.
@@ -94,12 +108,17 @@ These grant access or signing ability and must stay out of the repository
 - Private keys and certificates (`*.pem`, `*.p12`, `*.key`)
 - Server-side or service-account credential files (e.g. `*service-account*.json`)
 - API secret keys, access tokens, passwords and database connection strings, in any file
+- Supabase secret keys (`sb_secret_...`) and `service_role` keys: these must
+  never be in the app or the repository (the app rejects them at startup)
 - `android/local.properties` (machine-specific paths, generated locally)
+- `config/*.local.json` (each developer's backend configuration; holds only the
+  publishable key, but is kept local so environments are never mixed)
 
 ### Normal configuration — commit as usual
 These describe how the project builds and runs and contain no secrets:
 - `pubspec.yaml`, `pubspec.lock`, `analysis_options.yaml`, `l10n.yaml`
 - ARB localization files
+- `config/supabase.example.json` (placeholder values only)
 - Gradle build files and `AndroidManifest.xml`, provided no secrets are embedded in them
 - `.gitignore`, VS Code workspace settings shared by the team
 

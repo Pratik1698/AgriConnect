@@ -90,6 +90,32 @@ Keep each branch focused on one task. Avoid mixing unrelated changes.
     without team approval.
 -   Add or update tests for changed behavior.
 
+### Local backend configuration (Supabase)
+
+The app reads its backend settings at build time from a local JSON file.
+Without one, it runs with no backend, which is enough for most UI work and
+for all automated tests.
+
+1.  Copy `config/supabase.example.json` to
+    `config/supabase.dev.local.json`.
+2.  Fill in the **development** project's URL and **publishable** key
+    (`sb_publishable_...`). Ask the maintainer for them.
+3.  Run the app with:
+
+``` bash
+flutter run --dart-define-from-file=config/supabase.dev.local.json
+```
+
+Rules:
+
+-   `config/*.local.json` files are ignored by Git. Never commit them.
+-   Use only the publishable key. Never put a secret key (`sb_secret_...`)
+    or a `service_role` key in the app or in any file in this repository;
+    the app refuses to start if one is supplied.
+-   Development builds must use the development project. Only release
+    builds use `config/supabase.prod.local.json` (`APP_ENV` `prod`), and
+    release builds refuse to start with any other environment.
+
 ## 5. Run checks before opening a Pull Request
 
 From the project root, run:
