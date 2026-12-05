@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "AgriConnect",
+  "@appTitle": {
+    "description": "Name of the app. Shown in the app bar, the recent-apps screen and on the placeholder home screen."
+  },
+
+  "appTagline": "Agricultural services near you",
+  "@appTagline": {
+    "description": "Short tagline shown under the app name."
+  },
+
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Button label to try a failed action again."
+  },
+
+  "commonLoading": "Loading…",
+  "@commonLoading": {
+    "description": "Screen-reader label and text shown while content is loading."
+  },
+
+  "errorNoConnection": "No internet connection. Check mobile data or Wi-Fi and try again.",
+  "@errorNoConnection": {
+    "description": "Error shown when the phone cannot reach the internet."
+  },
+
+  "errorTimeout": "The server is taking too long to respond. Please try again.",
+  "@errorTimeout": {
+    "description": "Error shown when a request takes too long."
+  },
+
+  "errorServer": "Something went wrong on our side. Please try again later.",
+  "@errorServer": {
+    "description": "Error shown when the server reports an internal problem."
+  },
+
+  "errorUnauthorized": "Please log in again.",
+  "@errorUnauthorized": {
+    "description": "Error shown when the user's login has expired or is not valid."
+  },
+
+  "errorNotFound": "This information is no longer available.",
+  "@errorNotFound": {
+    "description": "Error shown when requested information no longer exists."
+  },
+
+  "errorValidation": "Please check the details you entered.",
+  "@errorValidation": {
+    "description": "Error shown when entered information is not accepted."
+  },
+
+  "errorUnknown": "Something went wrong. Please try again.",
+  "@errorUnknown": {
+    "description": "Generic error shown when the cause is unknown."
+  },
+
+  "emptyDefault": "Nothing to show yet.",
+  "@emptyDefault": {
+    "description": "Default message when a list or screen has no content."
+  },
+
+  "offlineBanner": "You are offline. Some features will not work until you reconnect.",
+  "@offlineBanner": {
+    "description": "Banner shown when the phone has no internet connection. Must not suggest that saved or cached data is available."
+  }
+}
