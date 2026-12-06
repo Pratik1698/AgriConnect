@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "in.teamkrushimitra.agriconnect"
-    compileSdk = flutter.compileSdkVersion
+    // 37 is required by flutter_secure_storage 11. targetSdk stays at the
+    // Flutter default (36), so runtime behaviour does not change.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

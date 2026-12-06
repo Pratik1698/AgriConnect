@@ -13,6 +13,8 @@ key.properties
 # ===== Machine-specific / personal =====
 local.properties
 .claude/settings.local.json
+# Backend configuration per environment (config/supabase.example.json is committed)
+/config/*.local.json
 
 # ===== Flutter / Dart build output & caches =====
 .dart_tool/
