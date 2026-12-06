@@ -281,9 +281,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFarmerComingSoon => 'Farmer services will appear here soon.';
-
-  @override
   String get homeProviderComingSoon =>
       'Your provider tools will appear here soon.';
 
@@ -321,4 +318,238 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutButton => 'Log out';
+
+  @override
+  String get browseLogInButton => 'Log in';
+
+  @override
+  String get browseMyHome => 'My home';
+
+  @override
+  String get browseServicesHeading => 'Services';
+
+  @override
+  String get browseChooseLocationPrompt =>
+      'Choose your district to see services near you.';
+
+  @override
+  String get categoryMachineryRental => 'Agricultural machinery rental';
+
+  @override
+  String get categoryMachineryRentalDescription =>
+      'Tractors, rotavators, harvesters and more on rent.';
+
+  @override
+  String get categoryConsultants => 'Agricultural consultants';
+
+  @override
+  String get categoryConsultantsDescription =>
+      'Advice on soil, crops, pests and irrigation.';
+
+  @override
+  String get categoryDroneSpraying => 'Drone spraying';
+
+  @override
+  String get categoryDroneSprayingDescription => 'Spraying crops using drones.';
+
+  @override
+  String get locationTitle => 'Choose your district';
+
+  @override
+  String get locationYourDistrict => 'Your district';
+
+  @override
+  String get locationChoose => 'Choose location';
+
+  @override
+  String get locationChange => 'Change';
+
+  @override
+  String get locationDistrictsOnly =>
+      'For now you can choose a district. Talukas and villages will be added once official data is available.';
+
+  @override
+  String get locationClear => 'Clear location';
+
+  @override
+  String get locationCleared => 'Location cleared.';
+
+  @override
+  String locationSaved(String place) {
+    return 'Location set: $place';
+  }
+
+  @override
+  String get locationSavedOnPhone => 'Your choice is kept only on this phone.';
+
+  @override
+  String get locationSelected => 'Selected';
+
+  @override
+  String get locationSuggestionTitle => 'Use the district from your profile?';
+
+  @override
+  String locationSuggestionUse(String place) {
+    return 'Use $place';
+  }
+
+  @override
+  String get locationSuggestionOther => 'Choose another';
+
+  @override
+  String get listSearchHint => 'Search services';
+
+  @override
+  String get listSearchClear => 'Clear search';
+
+  @override
+  String get listFiltersButton => 'Filters';
+
+  @override
+  String listFiltersButtonCount(String count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get listAllDistricts => 'All districts';
+
+  @override
+  String listAreaLabel(String place) {
+    return 'Area: $place';
+  }
+
+  @override
+  String get listNoServicesYet =>
+      'No services are listed yet. Please check again later.';
+
+  @override
+  String get listNoMatches => 'No services match your search and filters.';
+
+  @override
+  String listingServes(String places) {
+    return 'Serves: $places';
+  }
+
+  @override
+  String get demoBadge => 'Demo listing – not a real service';
+
+  @override
+  String get demoNotice =>
+      'These are sample listings to show how the app works. The services, providers and prices are not real.';
+
+  @override
+  String pricePerHour(String amount) {
+    return '$amount per hour';
+  }
+
+  @override
+  String pricePerAcre(String amount) {
+    return '$amount per acre';
+  }
+
+  @override
+  String pricePerDay(String amount) {
+    return '$amount per day';
+  }
+
+  @override
+  String pricePerVisit(String amount) {
+    return '$amount per visit';
+  }
+
+  @override
+  String get priceOnRequest => 'Price decided with the provider';
+
+  @override
+  String get priceIllustrative => 'Sample price – not a market rate';
+
+  @override
+  String get unitAny => 'Any';
+
+  @override
+  String get unitPerHour => 'Per hour';
+
+  @override
+  String get unitPerAcre => 'Per acre';
+
+  @override
+  String get unitPerDay => 'Per day';
+
+  @override
+  String get unitPerVisit => 'Per visit';
+
+  @override
+  String get filtersDistrict => 'District';
+
+  @override
+  String get filtersPriceUnit => 'Price unit';
+
+  @override
+  String get filtersPriceUnitHelp =>
+      'Choose a price unit to filter or sort by price. Prices in different units cannot be compared.';
+
+  @override
+  String get filtersMinPrice => 'Minimum price (₹)';
+
+  @override
+  String get filtersMaxPrice => 'Maximum price (₹)';
+
+  @override
+  String get filtersMinAboveMax =>
+      'The minimum cannot be more than the maximum.';
+
+  @override
+  String get filtersSort => 'Order';
+
+  @override
+  String get filtersSortDefault => 'Default order';
+
+  @override
+  String get filtersSortPriceLow => 'Lowest price first';
+
+  @override
+  String get filtersApply => 'Show results';
+
+  @override
+  String get filtersClear => 'Clear filters';
+
+  @override
+  String get detailsTitle => 'Service details';
+
+  @override
+  String get detailsCategory => 'Category';
+
+  @override
+  String get detailsAbout => 'About this service';
+
+  @override
+  String get detailsProvider => 'Provider';
+
+  @override
+  String get detailsAreas => 'Areas served';
+
+  @override
+  String get detailsPrice => 'Price';
+
+  @override
+  String get detailsAvailability => 'Availability';
+
+  @override
+  String get detailsAvailabilityMissing => 'Availability not provided.';
+
+  @override
+  String get detailsVerification => 'Verification';
+
+  @override
+  String get detailsNotVerified =>
+      'Not verified yet. AgriConnect has not checked this provider.';
+
+  @override
+  String get detailsNotFound => 'This service is not available.';
+
+  @override
+  String get detailsBackToList => 'Back to services';
+
+  @override
+  String get loginContinueBrowsing => 'Continue without logging in';
 }

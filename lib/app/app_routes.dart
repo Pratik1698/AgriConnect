@@ -1,8 +1,7 @@
+import '../features/discovery/domain/service_category.dart';
+
 /// Route paths.
 abstract final class AppRoutes {
-  /// Only route of a build without a backend (placeholder screen).
-  static const String unconfigured = '/';
-
   /// Shown while the signed-in user's account loads, or if loading failed.
   static const String splash = '/splash';
 
@@ -17,6 +16,19 @@ abstract final class AppRoutes {
   static const String account = '/account';
   static const String editProfile = '/account/edit-profile';
 
+  /// The farmer home: the first screen for everyone who is not signed in,
+  /// and for builds without a backend.
+  static const String browse = '/browse';
+  static const String browseLocation = '/browse/location';
+
+  /// The service list of [category].
+  static String category(ServiceCategory category) =>
+      '$browse/category/${category.slug}';
+
+  /// The details of listing [id] in [category].
+  static String service(ServiceCategory category, String id) =>
+      '${AppRoutes.category(category)}/service/$id';
+
   /// Screens for people who are not signed in.
   static const Set<String> signedOutOnly = {
     login,
@@ -24,4 +36,8 @@ abstract final class AppRoutes {
     checkEmail,
     forgotPassword,
   };
+
+  /// Whether [location] is a public browse screen, open to everyone.
+  static bool isPublic(String location) =>
+      location == browse || location.startsWith('$browse/');
 }

@@ -98,7 +98,7 @@ abstract class AppLocalizations {
     Locale('mr'),
   ];
 
-  /// Name of the app. Shown in the app bar, the recent-apps screen and on the placeholder home screen.
+  /// Name of the app. Shown in the app bar, the recent-apps screen and on the farmer home.
   ///
   /// In en, this message translates to:
   /// **'AgriConnect'**
@@ -590,12 +590,6 @@ abstract class AppLocalizations {
   /// **'Welcome, {name}'**
   String homeWelcome(String name);
 
-  /// Temporary text on the farmer home until the services are built.
-  ///
-  /// In en, this message translates to:
-  /// **'Farmer services will appear here soon.'**
-  String get homeFarmerComingSoon;
-
   /// Temporary text on the provider home until the tools are built.
   ///
   /// In en, this message translates to:
@@ -655,6 +649,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get signOutButton;
+
+  /// App-bar button on the farmer home that opens the login screen. Browsing works without logging in.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get browseLogInButton;
+
+  /// Tooltip of the app-bar button that returns a signed-in user to their home screen (with the mode switch).
+  ///
+  /// In en, this message translates to:
+  /// **'My home'**
+  String get browseMyHome;
+
+  /// Heading above the three service category cards on the farmer home.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get browseServicesHeading;
+
+  /// Shown when no location is chosen yet, on the farmer home and the service list.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district to see services near you.'**
+  String get browseChooseLocationPrompt;
+
+  /// Name of the machinery rental service category.
+  ///
+  /// In en, this message translates to:
+  /// **'Agricultural machinery rental'**
+  String get categoryMachineryRental;
+
+  /// Short description of the machinery rental category, on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Tractors, rotavators, harvesters and more on rent.'**
+  String get categoryMachineryRentalDescription;
+
+  /// Name of the agricultural consultants service category.
+  ///
+  /// In en, this message translates to:
+  /// **'Agricultural consultants'**
+  String get categoryConsultants;
+
+  /// Short description of the consultants category, on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice on soil, crops, pests and irrigation.'**
+  String get categoryConsultantsDescription;
+
+  /// Name of the drone spraying service category.
+  ///
+  /// In en, this message translates to:
+  /// **'Drone spraying'**
+  String get categoryDroneSpraying;
+
+  /// Short description of the drone spraying category, on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Spraying crops using drones.'**
+  String get categoryDroneSprayingDescription;
+
+  /// Title of the location picker screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district'**
+  String get locationTitle;
+
+  /// Label above the chosen district on the farmer home.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district'**
+  String get locationYourDistrict;
+
+  /// Shown instead of a district name when no location is chosen yet; opens the location picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location'**
+  String get locationChoose;
+
+  /// Button that opens the location picker to change the chosen district.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get locationChange;
+
+  /// Note on the location picker explaining why only districts are listed.
+  ///
+  /// In en, this message translates to:
+  /// **'For now you can choose a district. Talukas and villages will be added once official data is available.'**
+  String get locationDistrictsOnly;
+
+  /// Button on the location picker that forgets the chosen location on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear location'**
+  String get locationClear;
+
+  /// Message after the chosen location was cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Location cleared.'**
+  String get locationCleared;
+
+  /// Message after a district was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Location set: {place}'**
+  String locationSaved(String place);
+
+  /// Note on the location picker: the chosen location is never uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice is kept only on this phone.'**
+  String get locationSavedOnPhone;
+
+  /// Screen-reader label for the currently chosen district in the picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get locationSelected;
+
+  /// Suggestion card on the farmer home for a signed-in user who has not chosen a location.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the district from your profile?'**
+  String get locationSuggestionTitle;
+
+  /// Button that accepts the suggested district.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {place}'**
+  String locationSuggestionUse(String place);
+
+  /// Button that opens the location picker instead of using the suggested district.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get locationSuggestionOther;
+
+  /// Hint in the search box on a service list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services'**
+  String get listSearchHint;
+
+  /// Tooltip of the button that empties the search box.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get listSearchClear;
+
+  /// Button that opens the filters; also the title of the filters sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get listFiltersButton;
+
+  /// Filters button when some filters are active. The count is passed already formatted with Western digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String listFiltersButtonCount(String count);
+
+  /// Area shown on a service list when results are not limited to one district; also a filter option.
+  ///
+  /// In en, this message translates to:
+  /// **'All districts'**
+  String get listAllDistricts;
+
+  /// Shows which district the service list is limited to.
+  ///
+  /// In en, this message translates to:
+  /// **'Area: {place}'**
+  String listAreaLabel(String place);
+
+  /// Shown on a service list when the app has no listings at all yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No services are listed yet. Please check again later.'**
+  String get listNoServicesYet;
+
+  /// Shown when listings exist but none match the search, filters or district.
+  ///
+  /// In en, this message translates to:
+  /// **'No services match your search and filters.'**
+  String get listNoMatches;
+
+  /// Areas served by a listing, on its card. The places are joined with commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Serves: {places}'**
+  String listingServes(String places);
+
+  /// Label on every demo listing (card and details). Must make clear the listing is not real.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo listing – not a real service'**
+  String get demoBadge;
+
+  /// Banner on screens that show demo listings.
+  ///
+  /// In en, this message translates to:
+  /// **'These are sample listings to show how the app works. The services, providers and prices are not real.'**
+  String get demoNotice;
+
+  /// A price per hour. The amount is passed already formatted, e.g. ₹800.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per hour'**
+  String pricePerHour(String amount);
+
+  /// A price per acre. The amount is passed already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per acre'**
+  String pricePerAcre(String amount);
+
+  /// A price per day. The amount is passed already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per day'**
+  String pricePerDay(String amount);
+
+  /// A price per visit. The amount is passed already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per visit'**
+  String pricePerVisit(String amount);
+
+  /// Shown instead of an amount when a service has no fixed price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price decided with the provider'**
+  String get priceOnRequest;
+
+  /// Shown under every illustrative (demo) price.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample price – not a market rate'**
+  String get priceIllustrative;
+
+  /// Price unit filter option: no price unit chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get unitAny;
+
+  /// Price unit filter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Per hour'**
+  String get unitPerHour;
+
+  /// Price unit filter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Per acre'**
+  String get unitPerAcre;
+
+  /// Price unit filter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Per day'**
+  String get unitPerDay;
+
+  /// Price unit filter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Per visit'**
+  String get unitPerVisit;
+
+  /// Label of the district filter.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get filtersDistrict;
+
+  /// Label of the price unit filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Price unit'**
+  String get filtersPriceUnit;
+
+  /// Help text under the price unit filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a price unit to filter or sort by price. Prices in different units cannot be compared.'**
+  String get filtersPriceUnitHelp;
+
+  /// Label of the minimum price field.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum price (₹)'**
+  String get filtersMinPrice;
+
+  /// Label of the maximum price field.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum price (₹)'**
+  String get filtersMaxPrice;
+
+  /// Error when the minimum price is above the maximum price.
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum cannot be more than the maximum.'**
+  String get filtersMinAboveMax;
+
+  /// Label of the sort options.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get filtersSort;
+
+  /// Sort option: the catalogue's own order.
+  ///
+  /// In en, this message translates to:
+  /// **'Default order'**
+  String get filtersSortDefault;
+
+  /// Sort option: cheapest first (only within one price unit).
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price first'**
+  String get filtersSortPriceLow;
+
+  /// Button that applies the filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get filtersApply;
+
+  /// Button that resets every filter (the category and search text stay).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filtersClear;
+
+  /// Title of the service details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Service details'**
+  String get detailsTitle;
+
+  /// Heading for the service category on the details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get detailsCategory;
+
+  /// Heading for the service description.
+  ///
+  /// In en, this message translates to:
+  /// **'About this service'**
+  String get detailsAbout;
+
+  /// Heading for the provider's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get detailsProvider;
+
+  /// Heading for the areas served.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas served'**
+  String get detailsAreas;
+
+  /// Heading for the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get detailsPrice;
+
+  /// Heading for the availability.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get detailsAvailability;
+
+  /// Shown when a listing has no availability information.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability not provided.'**
+  String get detailsAvailabilityMissing;
+
+  /// Heading for the verification status.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get detailsVerification;
+
+  /// Verification status: no provider is verified yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified yet. AgriConnect has not checked this provider.'**
+  String get detailsNotVerified;
+
+  /// Shown when a service does not exist (any more).
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not available.'**
+  String get detailsNotFound;
+
+  /// Button on the not-found message that returns to the service list.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to services'**
+  String get detailsBackToList;
+
+  /// Button on the login screen that returns to browsing services. Login is optional for browsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without logging in'**
+  String get loginContinueBrowsing;
 }
 
 class _AppLocalizationsDelegate

@@ -1,14 +1,17 @@
 import 'package:agriconnect/app/app.dart';
-import 'package:agriconnect/app/placeholder_home_screen.dart';
 import 'package:agriconnect/core/formatting/formatters.dart';
+import 'package:agriconnect/features/discovery/presentation/farmer_home_screen.dart';
+import 'package:agriconnect/features/discovery/presentation/service_list_screen.dart';
 import 'package:agriconnect/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/pump_localized.dart';
 
-/// Starts the real app root, without a backend, with the phone set to
+/// Starts the real app root, without a backend (it opens on the farmer
+/// home), with the phone set to
 /// [deviceLocales]. [savedPreferences] simulates settings stored on the
 /// phone.
 Future<void> _startApp(
@@ -22,9 +25,10 @@ Future<void> _startApp(
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   SharedPreferences.setMockInitialValues(savedPreferences);
+  FlutterSecureStorage.setMockInitialValues({});
   final preferences = await SharedPreferences.getInstance();
   await tester.pumpWidget(buildAppRoot(preferences: preferences));
-  await tester.pump();
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -87,6 +91,22 @@ void main() {
     });
   });
 
+  group('without a backend', () {
+    testWidgets('browsing works and there is no login', (tester) async {
+      await _startApp(tester, const [Locale('en', 'IN')]);
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
+      expect(find.text(en.browseLogInButton), findsNothing);
+
+      await tester.tap(find.text(en.categoryDroneSpraying));
+      await tester.pumpAndSettle();
+      expect(find.byType(ServiceListScreen), findsOneWidget);
+      // Release-like catalogue: no listings, no demo label.
+      expect(find.text(en.listNoServicesYet), findsOneWidget);
+      expect(find.text(en.demoBadge), findsNothing);
+      expect(find.text(en.browseLogInButton), findsNothing);
+    });
+  });
+
   group('resolveAppLocale', () {
     test('handles missing device locales', () {
       expect(resolveAppLocale(null, const []), const Locale('mr'));
@@ -99,7 +119,7 @@ void main() {
       testWidgets(locale.languageCode, (tester) async {
         useSmallPhoneScreen(tester);
         await _startApp(tester, [locale], textScale: 2.0);
-        expect(find.byType(PlaceholderHomeScreen), findsOneWidget);
+        expect(find.byType(FarmerHomeScreen), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -111,7 +131,7 @@ void main() {
     Future<void> loadMarathi(WidgetTester tester) async {
       await _startApp(tester, const [Locale('mr')]);
       material = MaterialLocalizations.of(
-        tester.element(find.byType(PlaceholderHomeScreen)),
+        tester.element(find.byType(FarmerHomeScreen)),
       );
     }
 

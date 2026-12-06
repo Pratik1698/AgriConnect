@@ -16,4 +16,32 @@ void main() {
   test('defaults to fake data when no DATA_SOURCE is given', () {
     expect(AppConfig.dataSource, DataSource.fake);
   });
+
+  group('demo catalogue gate', () {
+    test('off by default: no build asks for it unless told to', () {
+      expect(AppConfig.demoCatalogRequested, isFalse);
+    });
+
+    test('APP_ENV defaults to dev', () {
+      expect(AppConfig.environment, AppEnvironment.dev);
+    });
+
+    test('allowed only when requested, debug and not production', () {
+      for (final requested in [false, true]) {
+        for (final isDebug in [false, true]) {
+          for (final environment in AppEnvironment.values) {
+            expect(
+              demoCatalogAllowed(
+                requested: requested,
+                isDebug: isDebug,
+                environment: environment,
+              ),
+              requested && isDebug && environment == AppEnvironment.dev,
+              reason: 'requested=$requested debug=$isDebug env=$environment',
+            );
+          }
+        }
+      }
+    });
+  });
 }
