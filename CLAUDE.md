@@ -27,15 +27,15 @@ Expect varied digital literacy, low-end Android devices and unreliable rural int
 | API design      | `supabase_flutter` client: PostgREST tables and SQL (RPC) functions | Decided |
 | Auth            | Supabase Auth with native Google Sign-In (`google_sign_in` 7, nonce check on) | Decided (not yet implemented) |
 | Session storage | Encrypted on device (`flutter_secure_storage`) | Decided |
-| Environments    | Existing Supabase project = production; separate dev project | Decided (dev project not yet created) |
+| Environments    | Existing Supabase project (Team KrushiMitra) = development for now; a separate, clean production project is created before real-user field testing | Decided (2026-12-06; production project not yet created) |
 | Phone OTP / SMS provider | — (needed before phone numbers can be shown) | NOT DECIDED |
 
 Never assume or pick the items marked NOT DECIDED. Propose options with trade-offs
 and wait for a decision. Record each decision in this table once it's approved.
 
 ## Current stage
-Updated 2026-12-05. Phase 0 foundations are on `main`; Supabase Step 1 is on
-`feature/supabase-setup`.
+Updated 2026-12-06. Phase 0 foundations and Supabase Step 1 are merged into
+`main` (PR #1, merge commit `bc6f7ec`).
 
 - Flutter 3.47.1 / Dart 3.13.1, Android only
 - Application ID: `in.teamkrushimitra.agriconnect` (final, do not change)
@@ -52,12 +52,14 @@ Updated 2026-12-05. Phase 0 foundations are on `main`; Supabase Step 1 is on
   backups and device transfer disabled
 - Without a local config file the app runs with no backend
 - Not yet done: database migrations, sign-in screens, Google Cloud setup, the
-  dev Supabase project
+  production Supabase project
 - Tests: format, analyze and `flutter test` pass; the debug and release APKs
   build
 
 Do not add application features without an approved plan.
-Never connect a development build to the production project.
+The existing Supabase project is the development project: never put real
+farmers' or providers' data in it. Never connect a development build to the
+future production project.
 
 ## Mandatory workflow (every significant task)
 1. Understand the requirement. Ask clarifying questions if anything is unclear.
