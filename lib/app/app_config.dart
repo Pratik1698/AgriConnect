@@ -37,7 +37,32 @@ abstract final class AppConfig {
 
   /// The data source chosen at build time. Defaults to [DataSource.fake].
   static final DataSource dataSource = DataSource.parse(_dataSourceValue);
+
+  /// Whether this build asked for the demo service catalogue
+  /// (`--dart-define=AGRICONNECT_DEMO_CATALOG=true`). Off unless set.
+  ///
+  /// Asking is not enough: see [demoCatalogAllowed].
+  static const bool demoCatalogRequested = bool.fromEnvironment(
+    'AGRICONNECT_DEMO_CATALOG',
+  );
+
+  /// The backend environment named by `APP_ENV` (default `dev`), the same
+  /// setting [BackendConfig.fromEnvironment] reads.
+  static final AppEnvironment environment = AppEnvironment.parse(
+    const String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
+  );
 }
+
+/// Whether the demo service catalogue may be shown.
+///
+/// Only when all three hold: the build [requested] it, it is a debug build
+/// ([isDebug]), and it does not target production. Release builds never
+/// show demo listings, whatever was requested.
+bool demoCatalogAllowed({
+  required bool requested,
+  required bool isDebug,
+  required AppEnvironment environment,
+}) => requested && isDebug && environment != AppEnvironment.prod;
 
 /// Which backend environment a build talks to.
 enum AppEnvironment {

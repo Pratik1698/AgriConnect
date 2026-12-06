@@ -3,7 +3,7 @@
 
   "appTitle": "AgriConnect",
   "@appTitle": {
-    "description": "Name of the app. Shown in the app bar, the recent-apps screen and on the placeholder home screen."
+    "description": "Name of the app. Shown in the app bar, the recent-apps screen and on the farmer home."
   },
 
   "appTagline": "Agricultural services near you",
@@ -429,10 +429,6 @@
     }
   },
 
-  "homeFarmerComingSoon": "Farmer services will appear here soon.",
-  "@homeFarmerComingSoon": {
-    "description": "Temporary text on the farmer home until the services are built."
-  },
 
   "homeProviderComingSoon": "Your provider tools will appear here soon.",
   "@homeProviderComingSoon": {
@@ -506,5 +502,404 @@
   "signOutButton": "Log out",
   "@signOutButton": {
     "description": "Button that logs the user out."
+  },
+
+  "browseLogInButton": "Log in",
+  "@browseLogInButton": {
+    "description": "App-bar button on the farmer home that opens the login screen. Browsing works without logging in."
+  },
+
+  "browseMyHome": "My home",
+  "@browseMyHome": {
+    "description": "Tooltip of the app-bar button that returns a signed-in user to their home screen (with the mode switch)."
+  },
+
+  "browseServicesHeading": "Services",
+  "@browseServicesHeading": {
+    "description": "Heading above the three service category cards on the farmer home."
+  },
+
+  "browseChooseLocationPrompt": "Choose your district to see services near you.",
+  "@browseChooseLocationPrompt": {
+    "description": "Shown when no location is chosen yet, on the farmer home and the service list."
+  },
+
+  "categoryMachineryRental": "Agricultural machinery rental",
+  "@categoryMachineryRental": {
+    "description": "Name of the machinery rental service category."
+  },
+
+  "categoryMachineryRentalDescription": "Tractors, rotavators, harvesters and more on rent.",
+  "@categoryMachineryRentalDescription": {
+    "description": "Short description of the machinery rental category, on its card."
+  },
+
+  "categoryConsultants": "Agricultural consultants",
+  "@categoryConsultants": {
+    "description": "Name of the agricultural consultants service category."
+  },
+
+  "categoryConsultantsDescription": "Advice on soil, crops, pests and irrigation.",
+  "@categoryConsultantsDescription": {
+    "description": "Short description of the consultants category, on its card."
+  },
+
+  "categoryDroneSpraying": "Drone spraying",
+  "@categoryDroneSpraying": {
+    "description": "Name of the drone spraying service category."
+  },
+
+  "categoryDroneSprayingDescription": "Spraying crops using drones.",
+  "@categoryDroneSprayingDescription": {
+    "description": "Short description of the drone spraying category, on its card."
+  },
+
+  "locationTitle": "Choose your district",
+  "@locationTitle": {
+    "description": "Title of the location picker screen."
+  },
+
+  "locationYourDistrict": "Your district",
+  "@locationYourDistrict": {
+    "description": "Label above the chosen district on the farmer home."
+  },
+
+  "locationChoose": "Choose location",
+  "@locationChoose": {
+    "description": "Shown instead of a district name when no location is chosen yet; opens the location picker."
+  },
+
+  "locationChange": "Change",
+  "@locationChange": {
+    "description": "Button that opens the location picker to change the chosen district."
+  },
+
+  "locationDistrictsOnly": "For now you can choose a district. Talukas and villages will be added once official data is available.",
+  "@locationDistrictsOnly": {
+    "description": "Note on the location picker explaining why only districts are listed."
+  },
+
+  "locationClear": "Clear location",
+  "@locationClear": {
+    "description": "Button on the location picker that forgets the chosen location on this phone."
+  },
+
+  "locationCleared": "Location cleared.",
+  "@locationCleared": {
+    "description": "Message after the chosen location was cleared."
+  },
+
+  "locationSaved": "Location set: {place}",
+  "@locationSaved": {
+    "description": "Message after a district was chosen.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Pune"
+      }
+    }
+  },
+
+  "locationSavedOnPhone": "Your choice is kept only on this phone.",
+  "@locationSavedOnPhone": {
+    "description": "Note on the location picker: the chosen location is never uploaded."
+  },
+
+  "locationSelected": "Selected",
+  "@locationSelected": {
+    "description": "Screen-reader label for the currently chosen district in the picker."
+  },
+
+  "locationSuggestionTitle": "Use the district from your profile?",
+  "@locationSuggestionTitle": {
+    "description": "Suggestion card on the farmer home for a signed-in user who has not chosen a location."
+  },
+
+  "locationSuggestionUse": "Use {place}",
+  "@locationSuggestionUse": {
+    "description": "Button that accepts the suggested district.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Pune"
+      }
+    }
+  },
+
+  "locationSuggestionOther": "Choose another",
+  "@locationSuggestionOther": {
+    "description": "Button that opens the location picker instead of using the suggested district."
+  },
+
+  "listSearchHint": "Search services",
+  "@listSearchHint": {
+    "description": "Hint in the search box on a service list."
+  },
+
+  "listSearchClear": "Clear search",
+  "@listSearchClear": {
+    "description": "Tooltip of the button that empties the search box."
+  },
+
+  "listFiltersButton": "Filters",
+  "@listFiltersButton": {
+    "description": "Button that opens the filters; also the title of the filters sheet."
+  },
+
+  "listFiltersButtonCount": "Filters ({count})",
+  "@listFiltersButtonCount": {
+    "description": "Filters button when some filters are active. The count is passed already formatted with Western digits.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+
+  "listAllDistricts": "All districts",
+  "@listAllDistricts": {
+    "description": "Area shown on a service list when results are not limited to one district; also a filter option."
+  },
+
+  "listAreaLabel": "Area: {place}",
+  "@listAreaLabel": {
+    "description": "Shows which district the service list is limited to.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Pune"
+      }
+    }
+  },
+
+  "listNoServicesYet": "No services are listed yet. Please check again later.",
+  "@listNoServicesYet": {
+    "description": "Shown on a service list when the app has no listings at all yet."
+  },
+
+  "listNoMatches": "No services match your search and filters.",
+  "@listNoMatches": {
+    "description": "Shown when listings exist but none match the search, filters or district."
+  },
+
+  "listingServes": "Serves: {places}",
+  "@listingServes": {
+    "description": "Areas served by a listing, on its card. The places are joined with commas.",
+    "placeholders": {
+      "places": {
+        "type": "String",
+        "example": "Sangli, Kolhapur"
+      }
+    }
+  },
+
+  "demoBadge": "Demo listing – not a real service",
+  "@demoBadge": {
+    "description": "Label on every demo listing (card and details). Must make clear the listing is not real."
+  },
+
+  "demoNotice": "These are sample listings to show how the app works. The services, providers and prices are not real.",
+  "@demoNotice": {
+    "description": "Banner on screens that show demo listings."
+  },
+
+  "pricePerHour": "{amount} per hour",
+  "@pricePerHour": {
+    "description": "A price per hour. The amount is passed already formatted, e.g. ₹800.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹800"
+      }
+    }
+  },
+
+  "pricePerAcre": "{amount} per acre",
+  "@pricePerAcre": {
+    "description": "A price per acre. The amount is passed already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹1,500"
+      }
+    }
+  },
+
+  "pricePerDay": "{amount} per day",
+  "@pricePerDay": {
+    "description": "A price per day. The amount is passed already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹2,000"
+      }
+    }
+  },
+
+  "pricePerVisit": "{amount} per visit",
+  "@pricePerVisit": {
+    "description": "A price per visit. The amount is passed already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+
+  "priceOnRequest": "Price decided with the provider",
+  "@priceOnRequest": {
+    "description": "Shown instead of an amount when a service has no fixed price."
+  },
+
+  "priceIllustrative": "Sample price – not a market rate",
+  "@priceIllustrative": {
+    "description": "Shown under every illustrative (demo) price."
+  },
+
+  "unitAny": "Any",
+  "@unitAny": {
+    "description": "Price unit filter option: no price unit chosen."
+  },
+
+  "unitPerHour": "Per hour",
+  "@unitPerHour": {
+    "description": "Price unit filter option."
+  },
+
+  "unitPerAcre": "Per acre",
+  "@unitPerAcre": {
+    "description": "Price unit filter option."
+  },
+
+  "unitPerDay": "Per day",
+  "@unitPerDay": {
+    "description": "Price unit filter option."
+  },
+
+  "unitPerVisit": "Per visit",
+  "@unitPerVisit": {
+    "description": "Price unit filter option."
+  },
+
+  "filtersDistrict": "District",
+  "@filtersDistrict": {
+    "description": "Label of the district filter."
+  },
+
+  "filtersPriceUnit": "Price unit",
+  "@filtersPriceUnit": {
+    "description": "Label of the price unit filter."
+  },
+
+  "filtersPriceUnitHelp": "Choose a price unit to filter or sort by price. Prices in different units cannot be compared.",
+  "@filtersPriceUnitHelp": {
+    "description": "Help text under the price unit filter."
+  },
+
+  "filtersMinPrice": "Minimum price (₹)",
+  "@filtersMinPrice": {
+    "description": "Label of the minimum price field."
+  },
+
+  "filtersMaxPrice": "Maximum price (₹)",
+  "@filtersMaxPrice": {
+    "description": "Label of the maximum price field."
+  },
+
+  "filtersMinAboveMax": "The minimum cannot be more than the maximum.",
+  "@filtersMinAboveMax": {
+    "description": "Error when the minimum price is above the maximum price."
+  },
+
+  "filtersSort": "Order",
+  "@filtersSort": {
+    "description": "Label of the sort options."
+  },
+
+  "filtersSortDefault": "Default order",
+  "@filtersSortDefault": {
+    "description": "Sort option: the catalogue's own order."
+  },
+
+  "filtersSortPriceLow": "Lowest price first",
+  "@filtersSortPriceLow": {
+    "description": "Sort option: cheapest first (only within one price unit)."
+  },
+
+  "filtersApply": "Show results",
+  "@filtersApply": {
+    "description": "Button that applies the filters."
+  },
+
+  "filtersClear": "Clear filters",
+  "@filtersClear": {
+    "description": "Button that resets every filter (the category and search text stay)."
+  },
+
+  "detailsTitle": "Service details",
+  "@detailsTitle": {
+    "description": "Title of the service details screen."
+  },
+
+  "detailsCategory": "Category",
+  "@detailsCategory": {
+    "description": "Heading for the service category on the details screen."
+  },
+
+  "detailsAbout": "About this service",
+  "@detailsAbout": {
+    "description": "Heading for the service description."
+  },
+
+  "detailsProvider": "Provider",
+  "@detailsProvider": {
+    "description": "Heading for the provider's name."
+  },
+
+  "detailsAreas": "Areas served",
+  "@detailsAreas": {
+    "description": "Heading for the areas served."
+  },
+
+  "detailsPrice": "Price",
+  "@detailsPrice": {
+    "description": "Heading for the price."
+  },
+
+  "detailsAvailability": "Availability",
+  "@detailsAvailability": {
+    "description": "Heading for the availability."
+  },
+
+  "detailsAvailabilityMissing": "Availability not provided.",
+  "@detailsAvailabilityMissing": {
+    "description": "Shown when a listing has no availability information."
+  },
+
+  "detailsVerification": "Verification",
+  "@detailsVerification": {
+    "description": "Heading for the verification status."
+  },
+
+  "detailsNotVerified": "Not verified yet. AgriConnect has not checked this provider.",
+  "@detailsNotVerified": {
+    "description": "Verification status: no provider is verified yet."
+  },
+
+  "detailsNotFound": "This service is not available.",
+  "@detailsNotFound": {
+    "description": "Shown when a service does not exist (any more)."
+  },
+
+  "detailsBackToList": "Back to services",
+  "@detailsBackToList": {
+    "description": "Button on the not-found message that returns to the service list."
+  },
+
+  "loginContinueBrowsing": "Continue without logging in",
+  "@loginContinueBrowsing": {
+    "description": "Button on the login screen that returns to browsing services. Login is optional for browsing."
   }
 }

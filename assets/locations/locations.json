@@ -1,0 +1,41 @@
+{
+  "formatVersion": 1,
+  "source": "AgriConnect Phase 1 pilot districts. English and Marathi names are the team-approved Phase 1 names. No official LGD codes yet: they are added only from verified LGD data with a confirmed licence. Talukas and villages are not included for the same reason.",
+  "areas": [
+    {
+      "code": "maharashtra",
+      "level": "state",
+      "name": { "en": "Maharashtra" }
+    },
+    {
+      "code": "sangli",
+      "level": "district",
+      "parent": "maharashtra",
+      "name": { "en": "Sangli", "mr": "सांगली" }
+    },
+    {
+      "code": "kolhapur",
+      "level": "district",
+      "parent": "maharashtra",
+      "name": { "en": "Kolhapur", "mr": "कोल्हापूर" }
+    },
+    {
+      "code": "satara",
+      "level": "district",
+      "parent": "maharashtra",
+      "name": { "en": "Satara", "mr": "सातारा" }
+    },
+    {
+      "code": "pune",
+      "level": "district",
+      "parent": "maharashtra",
+      "name": { "en": "Pune", "mr": "पुणे" }
+    },
+    {
+      "code": "solapur",
+      "level": "district",
+      "parent": "maharashtra",
+      "name": { "en": "Solapur", "mr": "सोलापूर" }
+    }
+  ]
+}

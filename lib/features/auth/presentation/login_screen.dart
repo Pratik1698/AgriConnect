@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/app_routes.dart';
+import '../../../app/login_return.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/widgets/busy_button.dart';
@@ -87,73 +88,99 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
         error is AuthFailureException &&
         error.reason == AuthFailureReason.emailNotConfirmed;
 
-    return AuthFormLayout(
-      title: l10n.loginTitle,
-      showBackButton: false,
-      children: [
-        Icon(
-          Icons.agriculture_rounded,
-          size: 56,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          l10n.appTitle,
-          style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              EmailField(controller: _email, enabled: !_busy),
-              const SizedBox(height: 16),
-              PasswordField(
-                controller: _password,
-                label: l10n.authPasswordLabel,
-                enabled: !_busy,
-                onSubmitted: _signIn,
-                validator: (value) =>
-                    authIssueMessage(l10n, validateExistingPassword(value)),
-              ),
-            ],
+    // Back (system button or "Continue without logging in") returns to the
+    // browse screen where "Log in" was tapped, or to the farmer home.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_busy) _continueBrowsing();
+      },
+      child: AuthFormLayout(
+        title: l10n.loginTitle,
+        showBackButton: false,
+        children: [
+          Icon(
+            Icons.agriculture_rounded,
+            size: 56,
+            color: Theme.of(context).colorScheme.primary,
           ),
-        ),
-        if (error != null) FormMessage.error(errorMessage(l10n, error)),
-        if (_confirmationResent) FormMessage.success(l10n.checkEmailResent),
-        if (needsConfirmation)
+          const SizedBox(height: 8),
+          Text(
+            l10n.appTitle,
+            style: Theme.of(context).textTheme.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 24),
+          Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                EmailField(controller: _email, enabled: !_busy),
+                const SizedBox(height: 16),
+                PasswordField(
+                  controller: _password,
+                  label: l10n.authPasswordLabel,
+                  enabled: !_busy,
+                  onSubmitted: _signIn,
+                  validator: (value) =>
+                      authIssueMessage(l10n, validateExistingPassword(value)),
+                ),
+              ],
+            ),
+          ),
+          if (error != null) FormMessage.error(errorMessage(l10n, error)),
+          if (_confirmationResent) FormMessage.success(l10n.checkEmailResent),
+          if (needsConfirmation)
+            TextButton.icon(
+              onPressed: _busy ? null : _resendConfirmation,
+              icon: const Icon(Icons.forward_to_inbox_rounded),
+              label: Text(l10n.checkEmailResend),
+            ),
+          const SizedBox(height: 16),
+          BusyButton(
+            label: l10n.loginButton,
+            icon: Icons.login_rounded,
+            busy: _busy,
+            onPressed: _signIn,
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => context.push(
+                    AppRoutes.forgotPassword,
+                    extra: _email.text,
+                  ),
+            child: Text(l10n.loginForgotPassword, textAlign: TextAlign.center),
+          ),
+          const Divider(height: 32),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+            ),
+            onPressed: _busy ? null : () => context.push(AppRoutes.register),
+            icon: const Icon(Icons.person_add_alt_1_rounded),
+            label: Text(l10n.loginCreateAccount, textAlign: TextAlign.center),
+          ),
+          const SizedBox(height: 8),
+          // Login is optional: browsing works without an account.
           TextButton.icon(
-            onPressed: _busy ? null : _resendConfirmation,
-            icon: const Icon(Icons.forward_to_inbox_rounded),
-            label: Text(l10n.checkEmailResend),
+            onPressed: _busy ? null : _continueBrowsing,
+            icon: const Icon(Icons.storefront_outlined),
+            label: Text(
+              l10n.loginContinueBrowsing,
+              textAlign: TextAlign.center,
+            ),
           ),
-        const SizedBox(height: 16),
-        BusyButton(
-          label: l10n.loginButton,
-          icon: Icons.login_rounded,
-          busy: _busy,
-          onPressed: _signIn,
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: _busy
-              ? null
-              : () =>
-                    context.push(AppRoutes.forgotPassword, extra: _email.text),
-          child: Text(l10n.loginForgotPassword, textAlign: TextAlign.center),
-        ),
-        const Divider(height: 32),
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(52),
-          ),
-          onPressed: _busy ? null : () => context.push(AppRoutes.register),
-          icon: const Icon(Icons.person_add_alt_1_rounded),
-          label: Text(l10n.loginCreateAccount, textAlign: TextAlign.center),
-        ),
-      ],
+        ],
+      ),
     );
+  }
+
+  void _continueBrowsing() {
+    final returnTo = ref.read(loginReturnProvider);
+    ref.read(loginReturnProvider.notifier).clear();
+    context.go(isSafeReturnPath(returnTo) ? returnTo! : AppRoutes.browse);
   }
 }

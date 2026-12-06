@@ -36,7 +36,10 @@ final _cases =
       'login with errors': (
         auth: const SignedOut(),
         accounts: FakeAccountRepository.new,
-        then: (tester) => tapVisible(tester, find.byType(FilledButton).first),
+        then: (tester) async {
+          await openLogin(tester);
+          await tapVisible(tester, find.byType(FilledButton).first);
+        },
       ),
       'register with errors': (
         auth: const SignedOut(),

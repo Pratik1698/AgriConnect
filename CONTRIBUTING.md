@@ -116,6 +116,60 @@ Rules:
     builds use `config/supabase.prod.local.json` (`APP_ENV` `prod`), and
     release builds refuse to start with any other environment.
 
+### Demo service catalogue (debug builds only)
+
+There are no real service listings yet. To see the listing screens with
+clearly labelled sample data, run a **debug** build with:
+
+``` bash
+flutter run --dart-define=AGRICONNECT_DEMO_CATALOG=true
+```
+
+(It can be combined with `--dart-define-from-file=...`.) The demo
+catalogue is shown only when the flag is `true`, the build is a debug
+build, and `APP_ENV` is not `prod`. Release builds always use the empty
+catalogue, even if the flag is passed.
+
+Before sharing a release APK, check that no demo data is inside it. The
+check scans the **extracted** APK, in a fresh, empty folder:
+
+``` bash
+flutter build apk --release
+rm -rf build/apk-check && mkdir -p build/apk-check
+unzip -o -q build/app/outputs/flutter-apk/app-release.apk -d build/apk-check
+dart run tool/check_demo_excluded.dart --expect=absent build/apk-check
+```
+
+On Windows PowerShell, extract it with:
+
+``` powershell
+Remove-Item -Recurse -Force build/apk-check -ErrorAction SilentlyContinue
+Copy-Item build/app/outputs/flutter-apk/app-release.apk build/app-release.zip
+Expand-Archive build/app-release.zip -DestinationPath build/apk-check -Force
+dart run tool/check_demo_excluded.dart --expect=absent build/apk-check
+```
+
+`-o` and `-Force` are needed on Windows: a few resource images in the APK
+have names that differ only in letter case, and Windows treats them as the
+same file. This does not affect the check, which needs the compiled app
+code; those file names are unique.
+
+Read the result by its exit code:
+
+-   `0` and `OK: demo text absent as expected.`: the check passed.
+-   `1`: demo text was found. Do not share the APK.
+-   `2`: the check could not run, so it proves nothing. For example the
+    path is missing, the folder is empty, or it holds no compiled app code
+    (`libapp.so` in release builds). Scan the whole extracted folder.
+
+Scanning the APK (or an AAB or ZIP) file itself is **not** valid: its
+contents are compressed, so demo text could be missed. The tool refuses
+archives with exit code `2`.
+
+To see that the check can find demo text, extract a debug APK built with
+`--dart-define=AGRICONNECT_DEMO_CATALOG=true` the same way and run the
+tool with `--expect=present` on that folder.
+
 ## 5. Run checks before opening a Pull Request
 
 From the project root, run:

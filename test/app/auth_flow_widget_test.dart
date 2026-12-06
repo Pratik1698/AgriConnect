@@ -15,6 +15,7 @@ import 'package:agriconnect/features/auth/presentation/forgot_password_screen.da
 import 'package:agriconnect/features/auth/presentation/login_screen.dart';
 import 'package:agriconnect/features/auth/presentation/register_screen.dart';
 import 'package:agriconnect/features/auth/presentation/reset_password_screen.dart';
+import 'package:agriconnect/features/discovery/presentation/farmer_home_screen.dart';
 import 'package:agriconnect/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,9 @@ void main() {
       final auth = FakeAuthRepository();
       final accounts = FakeAccountRepository();
       await startTestApp(tester, auth: auth, accounts: accounts);
+      // D1: the app opens on the farmer home; login is optional.
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
+      await openLogin(tester);
       expect(find.byType(LoginScreen), findsOneWidget);
 
       // Empty form: validation messages, no request.
@@ -135,12 +139,12 @@ void main() {
       expect(find.text(en.homeProviderMode), findsWidgets);
       expect(find.text(en.homeProviderComingSoon), findsOneWidget);
 
-      // Account screen -> sign out -> login.
+      // Account screen -> sign out -> farmer home (D1).
       await tapVisible(tester, find.byTooltip(en.accountTitle));
       expect(find.byType(AccountScreen), findsOneWidget);
       await tapVisible(tester, find.text(en.signOutButton));
       expect(auth.calls.last, 'signOut');
-      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
     });
 
     testWidgets('register -> check email -> resend -> back to login', (
@@ -148,6 +152,7 @@ void main() {
     ) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tapVisible(tester, find.text(en.loginCreateAccount));
       expect(find.byType(RegisterScreen), findsOneWidget);
 
@@ -186,6 +191,7 @@ void main() {
     testWidgets('a failed resend keeps the resend button', (tester) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tapVisible(tester, find.text(en.loginCreateAccount));
       await tester.enterText(_field(en.authEmailLabel), 'new@example.com');
       await tester.enterText(_field(en.authPasswordLabel), 'shetkari1');
@@ -209,6 +215,7 @@ void main() {
     ) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tester.enterText(_field(en.authEmailLabel), 'not-an-email');
       // No message before the first submit.
       expect(find.text(en.validationEmailInvalid), findsNothing);
@@ -236,6 +243,7 @@ void main() {
     ) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tapVisible(tester, find.text(en.loginCreateAccount));
       await tester.enterText(_field(en.authEmailLabel), 'new@example.com');
       await tester.enterText(_field(en.authPasswordLabel), 'short');
@@ -263,6 +271,7 @@ void main() {
     ) async {
       final auth = FakeAuthRepository()..signUpResult = SignUpResult.signedIn;
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tapVisible(tester, find.text(en.loginCreateAccount));
       await tester.enterText(_field(en.authEmailLabel), 'new@example.com');
       await tester.enterText(_field(en.authPasswordLabel), 'shetkari1');
@@ -277,6 +286,7 @@ void main() {
     testWidgets('unconfirmed email on login offers to resend', (tester) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tester.enterText(_field(en.authEmailLabel), 'new@example.com');
       await tester.enterText(_field(en.authPasswordLabel), 'shetkari1');
       auth.nextError = const AuthFailureException(
@@ -297,6 +307,7 @@ void main() {
     ) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tester.enterText(_field(en.authEmailLabel), 'farmer@example.com');
       await tester.enterText(_field(en.authPasswordLabel), 'shetkari1');
       auth.nextError = const NoConnectionException();
@@ -312,6 +323,7 @@ void main() {
     testWidgets('request a reset link', (tester) async {
       final auth = FakeAuthRepository();
       await startTestApp(tester, auth: auth, accounts: FakeAccountRepository());
+      await openLogin(tester);
       await tester.enterText(_field(en.authEmailLabel), 'Farmer@example.com');
       await tapVisible(tester, find.text(en.loginForgotPassword));
       expect(find.byType(ForgotPasswordScreen), findsOneWidget);
@@ -377,7 +389,8 @@ void main() {
       auth.emitError(const AuthFailureException(AuthFailureReason.linkInvalid));
       await tester.pumpAndSettle();
       expect(find.text(en.authErrorLinkInvalid), findsOneWidget);
-      expect(find.byType(LoginScreen), findsOneWidget);
+      // D1: signed-out users stay on the farmer home.
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
     });
   });
 
@@ -407,12 +420,12 @@ void main() {
       expect(find.text(en.homeProviderMode), findsOneWidget);
     });
 
-    testWidgets('expired session returns to login', (tester) async {
+    testWidgets('expired session returns to the farmer home', (tester) async {
       final auth = FakeAuthRepository(initial: _signedIn);
       await startTestApp(tester, auth: auth, accounts: _readyAccount());
       auth.emit(const SignedOut());
       await tester.pumpAndSettle();
-      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
     });
 
     testWidgets('account load failure: Retry works', (tester) async {
@@ -434,7 +447,7 @@ void main() {
       final accounts = _readyAccount()..nextError = const ServerException();
       await startTestApp(tester, auth: auth, accounts: accounts);
       await tapVisible(tester, find.text(en.signOutButton));
-      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(FarmerHomeScreen), findsOneWidget);
     });
 
     testWidgets('add the second role from the account screen', (tester) async {
@@ -489,6 +502,7 @@ void main() {
         accounts: FakeAccountRepository(),
         phoneLocale: const Locale('mr', 'IN'),
       );
+      await openLogin(tester);
       expect(find.text(mr.loginTitle), findsOneWidget);
       await tapVisible(
         tester,
@@ -505,6 +519,7 @@ void main() {
         auth: FakeAuthRepository(),
         accounts: FakeAccountRepository(),
       );
+      await openLogin(tester);
       await tapVisible(tester, find.byTooltip(en.languageSwitchTooltip));
       await tapVisible(
         tester,
