@@ -4,20 +4,26 @@ import 'package:agriconnect/core/formatting/formatters.dart';
 import 'package:agriconnect/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/pump_localized.dart';
 
-/// Starts the real app root with the phone set to [deviceLocales].
+/// Starts the real app root, without a backend, with the phone set to
+/// [deviceLocales]. [savedPreferences] simulates settings stored on the
+/// phone.
 Future<void> _startApp(
   WidgetTester tester,
   List<Locale> deviceLocales, {
   double textScale = 1.0,
+  Map<String, Object> savedPreferences = const {},
 }) async {
   tester.platformDispatcher.localesTestValue = deviceLocales;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  await tester.pumpWidget(buildAppRoot());
+  SharedPreferences.setMockInitialValues(savedPreferences);
+  final preferences = await SharedPreferences.getInstance();
+  await tester.pumpWidget(buildAppRoot(preferences: preferences));
   await tester.pump();
 }
 
@@ -45,6 +51,39 @@ void main() {
     testWidgets('Other language (Hindi) -> Marathi', (tester) async {
       await _startApp(tester, const [Locale('hi', 'IN'), Locale('en')]);
       expect(find.text(mr.appTitle), findsOneWidget);
+    });
+  });
+
+  group('language chosen in the app', () {
+    testWidgets('saved Marathi choice wins over an English phone', (
+      tester,
+    ) async {
+      await _startApp(
+        tester,
+        const [Locale('en', 'IN')],
+        savedPreferences: {'agriconnect.locale': 'mr'},
+      );
+      expect(find.text(mr.appTitle), findsOneWidget);
+    });
+
+    testWidgets('saved English choice wins over a Marathi phone', (
+      tester,
+    ) async {
+      await _startApp(
+        tester,
+        const [Locale('mr', 'IN')],
+        savedPreferences: {'agriconnect.locale': 'en'},
+      );
+      expect(find.text(en.appTitle), findsOneWidget);
+    });
+
+    testWidgets('an unknown saved value is ignored', (tester) async {
+      await _startApp(
+        tester,
+        const [Locale('en', 'IN')],
+        savedPreferences: {'agriconnect.locale': 'xx'},
+      );
+      expect(find.text(en.appTitle), findsOneWidget);
     });
   });
 

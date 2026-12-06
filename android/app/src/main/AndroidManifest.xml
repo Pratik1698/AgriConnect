@@ -33,6 +33,23 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Email links (account confirmation, password reset) return to
+                 the app through this exact link only. Supabase exchanges it
+                 for a session using PKCE, so another app that registers the
+                 same link cannot use it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="in.teamkrushimitra.agriconnect"
+                    android:host="auth-callback"/>
+            </intent-filter>
+            <!-- Incoming links are handled by Supabase only, never turned
+                 into app navigation by Flutter. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false"/>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

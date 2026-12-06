@@ -49,6 +49,30 @@ void main() {
     });
   }
 
+  group('auth failures', () {
+    for (final locale in const [Locale('en'), Locale('mr')]) {
+      test('${locale.languageCode}: every reason has its own message', () {
+        final l10n = lookupAppLocalizations(locale);
+        final messages = {
+          for (final reason in AuthFailureReason.values)
+            errorMessage(l10n, AuthFailureException(reason)),
+        };
+        expect(messages.length, AuthFailureReason.values.length);
+        expect(messages, everyElement(isNotEmpty));
+        expect(messages, isNot(contains(l10n.errorUnknown)));
+      });
+    }
+
+    test('English and Marathi differ', () {
+      final en = lookupAppLocalizations(const Locale('en'));
+      final mr = lookupAppLocalizations(const Locale('mr'));
+      for (final reason in AuthFailureReason.values) {
+        final error = AuthFailureException(reason);
+        expect(errorMessage(mr, error), isNot(errorMessage(en, error)));
+      }
+    });
+  });
+
   test('English and Marathi messages differ (translations exist)', () {
     final en = lookupAppLocalizations(const Locale('en'));
     final mr = lookupAppLocalizations(const Locale('mr'));

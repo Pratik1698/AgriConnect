@@ -26,6 +26,42 @@ void main() {
     );
   });
 
+  group('auth callback deep link', () {
+    final filters = RegExp(
+      '<intent-filter>(.*?)</intent-filter>',
+      dotAll: true,
+    ).allMatches(manifest).map((m) => m.group(1)!).toList();
+    final viewFilters = filters
+        .where((f) => f.contains('android.intent.action.VIEW'))
+        .toList();
+
+    test('exactly one VIEW filter, for the auth callback only', () {
+      expect(viewFilters, hasLength(1));
+      final filter = viewFilters.single;
+      expect(
+        filter,
+        contains('android:scheme="in.teamkrushimitra.agriconnect"'),
+      );
+      expect(filter, contains('android:host="auth-callback"'));
+      expect(filter, contains('android.intent.category.BROWSABLE'));
+      // No web links (http/https) are claimed.
+      expect(filter, isNot(contains('android:scheme="http')));
+      expect(filter, isNot(contains('android:autoVerify')));
+    });
+
+    test("Flutter's own deep-link navigation is disabled", () {
+      expect(
+        manifest,
+        matches(
+          RegExp(
+            r'android:name="flutter_deeplinking_enabled"\s+'
+            r'android:value="false"',
+          ),
+        ),
+      );
+    });
+  });
+
   group('data_extraction_rules.xml', () {
     final rulesFile = File(
       'android/app/src/main/res/xml/data_extraction_rules.xml',

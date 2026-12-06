@@ -1,6 +1,7 @@
 import 'package:agriconnect/app/app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Counts how often a provider that always fails is run, waiting long
 /// enough for Riverpod's default retries (200 ms, 400 ms, ...) to happen.
@@ -38,8 +39,11 @@ void main() {
     expect(await _countRunsOfFailingProvider(retry: disableAutomaticRetry), 1);
   });
 
-  test('the app root uses disableAutomaticRetry', () {
-    final root = buildAppRoot();
+  test('the app root uses disableAutomaticRetry', () async {
+    SharedPreferences.setMockInitialValues({});
+    final root = buildAppRoot(
+      preferences: await SharedPreferences.getInstance(),
+    );
     expect(root, isA<ProviderScope>());
     expect((root as ProviderScope).retry, disableAutomaticRetry);
   });

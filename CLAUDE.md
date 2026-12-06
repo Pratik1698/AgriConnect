@@ -23,10 +23,11 @@ Expect varied digital literacy, low-end Android devices and unreliable rural int
 | Architecture    | Feature-first; repository interfaces; go_router; gen-l10n | Decided |
 | State mgmt      | Riverpod 3 without code generation, automatic retry off | Decided |
 | Backend         | Supabase (hosted)           | Decided     |
-| Database        | Supabase Postgres with row-level security | Decided (schema not yet created) |
+| Database        | Supabase Postgres with row-level security | Decided (Phase 1 migration applied to the development project only, 2026-12-06) |
 | API design      | `supabase_flutter` client: PostgREST tables and SQL (RPC) functions | Decided |
-| Auth            | Supabase Auth with native Google Sign-In (`google_sign_in` 7, nonce check on) | Decided (not yet implemented) |
-| Session storage | Encrypted on device (`flutter_secure_storage`) | Decided |
+| Auth            | Supabase Auth with email + password; email links return via `in.teamkrushimitra.agriconnect://auth-callback` (PKCE); after a password reset every session is revoked and the user logs in again with the new password | Decided 2026-12-06 for Phase 1 (configured on the development project; custom SMTP still needed before public registration). Native Google Sign-In: earlier plan, not scheduled |
+| Roles           | One account can hold `farmer` and `service_provider`; roles live only in the database (`user_roles`), added only through `add_my_role`; the provider role is not verification | Decided 2026-12-06 |
+| Session storage | Encrypted on device (`flutter_secure_storage`): the session and the PKCE verifier of email links | Decided (verifier encryption added 2026-12-06) |
 | Environments    | Existing Supabase project (Team KrushiMitra) = development for now; a separate, clean production project is created before real-user field testing | Decided (2026-12-06; production project not yet created) |
 | Phone OTP / SMS provider | — (needed before phone numbers can be shown) | NOT DECIDED |
 
@@ -35,7 +36,10 @@ and wait for a decision. Record each decision in this table once it's approved.
 
 ## Current stage
 Updated 2026-12-06. Phase 0 foundations and Supabase Step 1 are merged into
-`main` (PR #1, merge commit `bc6f7ec`).
+`main` (PR #1, merge commit `bc6f7ec`), and the development connection check
+(PR #2, merge commit `da1b29b`). Phase 1 (authentication and account) is
+implemented and verified on `feature/phase-1-authentication`, pending review
+and merge.
 
 - Flutter 3.47.1 / Dart 3.13.1, Android only
 - Application ID: `in.teamkrushimitra.agriconnect` (final, do not change)
@@ -51,10 +55,44 @@ Updated 2026-12-06. Phase 0 foundations and Supabase Step 1 are merged into
   build configuration (`config/*.local.json`), encrypted session storage,
   backups and device transfer disabled
 - Without a local config file the app runs with no backend
-- Not yet done: database migrations, sign-in screens, Google Cloud setup, the
-  production Supabase project
-- Tests: format, analyze and `flutter test` pass; the debug and release APKs
-  build
+- Phase 1: email/password registration and login, session restore, sign-out,
+  password reset by email link, route guards, profile (name, district,
+  language; no phone number), farmer/service-provider roles from the
+  database, remembered active mode (display only), in-app EN/MR switch
+- Phase 1 security: only the exact PKCE callback link (code or error) is
+  accepted; an interrupted password reset survives an app restart; a saved
+  new password signs the account out everywhere; the PKCE verifier is
+  stored encrypted, and a request Supabase refuses (for example "too many
+  attempts") keeps the link of the email sent earlier working
+- Phase 1 database: `supabase/migrations/20261206000001_phase1_profiles_roles.sql`
+  is applied to the development project (never re-apply it). All 15 checks
+  in `supabase/tests/phase1_rls_checks.sql` passed there and on a local
+  Supabase Postgres; the script rolls back everything it creates
+- Development project auth settings: email provider and sign-ups on, email
+  confirmation on, anonymous sign-ins off, phone sign-in off, passwords at
+  least 8 characters with letters and digits, redirect URL exactly
+  `in.teamkrushimitra.agriconnect://auth-callback`, default rate limits,
+  default Supabase email sender. The dashboard shows a PRODUCTION badge, but
+  this project is the development project
+- Verified live on the development project with two team test accounts:
+  registration, email confirmation, login, profile, farmer and
+  service-provider roles on one account, mode switching and its persistence
+- Limitations:
+  - Live password recovery is still PENDING (blocked by the email rate
+    limit): a fresh reset email, the app opening from its link, saving a
+    new password, being signed out, and logging in with the new password
+    have not been verified end to end
+  - Custom SMTP is not configured; the default sender's very low email
+    limit makes it unusable beyond the team. Required before public
+    registration
+  - After a global sign-out, refresh tokens are revoked, but access tokens
+    already issued stay valid until they expire (Supabase default: 1 hour)
+  - Email links open the app only on the phone where the request was made
+    (PKCE); opened elsewhere, the browser stays blank, although a
+    confirmation still takes effect
+- Not yet done: the production Supabase project, phone verification (OTP)
+- Tests: format, analyze and `flutter test` pass; the read-only Supabase
+  connection integration test passes; the debug and release APKs build
 
 Do not add application features without an approved plan.
 The existing Supabase project is the development project: never put real
