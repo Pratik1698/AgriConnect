@@ -15,5 +15,19 @@ String errorMessage(AppLocalizations l10n, Object error) {
     NotFoundException() => l10n.errorNotFound,
     ValidationException() => l10n.errorValidation,
     UnknownAppException() => l10n.errorUnknown,
+    AuthFailureException(:final reason) => _authMessage(l10n, reason),
+  };
+}
+
+String _authMessage(AppLocalizations l10n, AuthFailureReason reason) {
+  return switch (reason) {
+    AuthFailureReason.invalidCredentials => l10n.authErrorInvalidCredentials,
+    AuthFailureReason.emailNotConfirmed => l10n.authErrorEmailNotConfirmed,
+    AuthFailureReason.emailAlreadyRegistered => l10n.authErrorEmailInUse,
+    AuthFailureReason.weakPassword => l10n.authErrorWeakPassword,
+    AuthFailureReason.rateLimited => l10n.authErrorRateLimited,
+    AuthFailureReason.samePassword => l10n.authErrorSamePassword,
+    AuthFailureReason.linkInvalid => l10n.authErrorLinkInvalid,
+    AuthFailureReason.signupDisabled => l10n.authErrorSignupDisabled,
   };
 }

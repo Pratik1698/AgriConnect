@@ -16,6 +16,11 @@
     "description": "Button label to try a failed action again."
   },
 
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button label to save changes."
+  },
+
   "commonLoading": "Loading…",
   "@commonLoading": {
     "description": "Screen-reader label and text shown while content is loading."
@@ -64,5 +69,442 @@
   "offlineBanner": "You are offline. Some features will not work until you reconnect.",
   "@offlineBanner": {
     "description": "Banner shown when the phone has no internet connection. Must not suggest that saved or cached data is available."
+  },
+
+  "languageSwitchTooltip": "Change language",
+  "@languageSwitchTooltip": {
+    "description": "Tooltip and screen-reader label of the button that switches between English and Marathi."
+  },
+
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English so English readers can find it."
+  },
+
+  "languageMarathi": "मराठी",
+  "@languageMarathi": {
+    "description": "Name of the Marathi language, always written in Marathi so Marathi readers can find it."
+  },
+
+  "authEmailLabel": "Email",
+  "@authEmailLabel": {
+    "description": "Label of the email address field on login, registration and password reset screens."
+  },
+
+  "authPasswordLabel": "Password",
+  "@authPasswordLabel": {
+    "description": "Label of the password field."
+  },
+
+  "authConfirmPasswordLabel": "Confirm password",
+  "@authConfirmPasswordLabel": {
+    "description": "Label of the field where the user types the new password a second time."
+  },
+
+  "authShowPassword": "Show password",
+  "@authShowPassword": {
+    "description": "Tooltip and screen-reader label of the eye button that makes the password visible."
+  },
+
+  "authHidePassword": "Hide password",
+  "@authHidePassword": {
+    "description": "Tooltip and screen-reader label of the eye button that hides the password again."
+  },
+
+  "authPasswordRules": "At least 8 characters, with a letter and a number.",
+  "@authPasswordRules": {
+    "description": "Helper text under a new-password field explaining the password rules."
+  },
+
+  "loginTitle": "Log in",
+  "@loginTitle": {
+    "description": "Title of the login screen."
+  },
+
+  "loginButton": "Log in",
+  "@loginButton": {
+    "description": "Button that logs the user in with email and password."
+  },
+
+  "loginCreateAccount": "New to AgriConnect? Create an account",
+  "@loginCreateAccount": {
+    "description": "Button on the login screen that opens the registration screen."
+  },
+
+  "loginForgotPassword": "Forgot password?",
+  "@loginForgotPassword": {
+    "description": "Button on the login screen that opens the password reset screen."
+  },
+
+  "registerTitle": "Create account",
+  "@registerTitle": {
+    "description": "Title of the registration screen."
+  },
+
+  "registerButton": "Create account",
+  "@registerButton": {
+    "description": "Button that creates a new account."
+  },
+
+  "registerHaveAccount": "Already have an account? Log in",
+  "@registerHaveAccount": {
+    "description": "Button on the registration screen that goes back to the login screen."
+  },
+
+  "checkEmailTitle": "Check your email",
+  "@checkEmailTitle": {
+    "description": "Title of the screen shown after registration when the email address must be confirmed."
+  },
+
+  "checkEmailBody": "We sent a confirmation link to {email}. Open it, then log in here. If you already have an account, just log in.",
+  "@checkEmailBody": {
+    "description": "Explains that a confirmation email was sent. Must not reveal whether an account already existed.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "farmer@example.com"
+      }
+    }
+  },
+
+  "checkEmailResend": "Send the email again",
+  "@checkEmailResend": {
+    "description": "Button that sends the confirmation email again."
+  },
+
+  "checkEmailResent": "Email sent again.",
+  "@checkEmailResent": {
+    "description": "Message shown after the confirmation email was sent again."
+  },
+
+  "backToLogin": "Back to log in",
+  "@backToLogin": {
+    "description": "Button that returns to the login screen."
+  },
+
+  "forgotTitle": "Reset password",
+  "@forgotTitle": {
+    "description": "Title of the forgot-password screen."
+  },
+
+  "forgotBody": "Enter your account email. We will send you a link to set a new password.",
+  "@forgotBody": {
+    "description": "Explanation on the forgot-password screen."
+  },
+
+  "forgotButton": "Send reset link",
+  "@forgotButton": {
+    "description": "Button that sends the password reset email."
+  },
+
+  "forgotSent": "If an account exists for {email}, a reset link is on its way. Open it on this phone.",
+  "@forgotSent": {
+    "description": "Shown after requesting a reset email. Must not reveal whether the account exists.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "farmer@example.com"
+      }
+    }
+  },
+
+  "resetTitle": "Set a new password",
+  "@resetTitle": {
+    "description": "Title of the screen opened from the password reset email."
+  },
+
+  "resetNewPasswordLabel": "New password",
+  "@resetNewPasswordLabel": {
+    "description": "Label of the new password field."
+  },
+
+  "resetButton": "Save new password",
+  "@resetButton": {
+    "description": "Button that saves the new password."
+  },
+
+  "resetSuccess": "Your password has been changed. Please log in with your new password.",
+  "@resetSuccess": {
+    "description": "Message shown on the login screen after the password was changed and the user was signed out."
+  },
+
+  "validationEmailRequired": "Enter your email.",
+  "@validationEmailRequired": {
+    "description": "Validation message when the email field is empty."
+  },
+
+  "validationEmailInvalid": "Enter a valid email address.",
+  "@validationEmailInvalid": {
+    "description": "Validation message when the email address is not valid."
+  },
+
+  "validationPasswordRequired": "Enter your password.",
+  "@validationPasswordRequired": {
+    "description": "Validation message when the password field is empty."
+  },
+
+  "validationPasswordWeak": "Use at least 8 characters, including a letter and a number.",
+  "@validationPasswordWeak": {
+    "description": "Validation message when a new password does not meet the rules."
+  },
+
+  "validationPasswordMismatch": "The passwords do not match.",
+  "@validationPasswordMismatch": {
+    "description": "Validation message when the two password fields differ."
+  },
+
+  "validationNameRequired": "Enter your name.",
+  "@validationNameRequired": {
+    "description": "Validation message when the name field is empty."
+  },
+
+  "validationNameTooLong": "Use 80 characters or fewer.",
+  "@validationNameTooLong": {
+    "description": "Validation message when the name is longer than 80 characters."
+  },
+
+  "validationDistrictRequired": "Choose your district.",
+  "@validationDistrictRequired": {
+    "description": "Validation message when no district is selected."
+  },
+
+  "validationRoleRequired": "Choose at least one option.",
+  "@validationRoleRequired": {
+    "description": "Message when the user tries to continue without choosing farmer or service provider."
+  },
+
+  "authErrorInvalidCredentials": "The email or password is incorrect.",
+  "@authErrorInvalidCredentials": {
+    "description": "Error when login fails because the email or password is wrong."
+  },
+
+  "authErrorEmailNotConfirmed": "Please confirm your email first. Check your inbox for the link.",
+  "@authErrorEmailNotConfirmed": {
+    "description": "Error when the user tries to log in before confirming the email address."
+  },
+
+  "authErrorEmailInUse": "An account with this email already exists. Please log in.",
+  "@authErrorEmailInUse": {
+    "description": "Error when registering with an email that already has an account."
+  },
+
+  "authErrorWeakPassword": "This password is too weak. Please choose a stronger one.",
+  "@authErrorWeakPassword": {
+    "description": "Error when the server rejects a password as too weak."
+  },
+
+  "authErrorRateLimited": "Too many attempts. Please wait a few minutes and try again.",
+  "@authErrorRateLimited": {
+    "description": "Error when too many requests or emails were sent in a short time."
+  },
+
+  "authErrorSamePassword": "Choose a password that is different from your current one.",
+  "@authErrorSamePassword": {
+    "description": "Error when the new password equals the old one."
+  },
+
+  "authErrorLinkInvalid": "This link has expired or was already used. Please request a new one.",
+  "@authErrorLinkInvalid": {
+    "description": "Error when an email link (confirmation or password reset) cannot be used."
+  },
+
+  "authErrorSignupDisabled": "New accounts cannot be created right now.",
+  "@authErrorSignupDisabled": {
+    "description": "Error when the server does not accept new registrations."
+  },
+
+  "profileTitle": "Your details",
+  "@profileTitle": {
+    "description": "Title of the screen where the user enters or edits profile details."
+  },
+
+  "profileIntro": "Tell us a little about yourself.",
+  "@profileIntro": {
+    "description": "Short introduction on the profile details screen."
+  },
+
+  "profileNameLabel": "Full name",
+  "@profileNameLabel": {
+    "description": "Label of the name field."
+  },
+
+  "profileDistrictLabel": "District",
+  "@profileDistrictLabel": {
+    "description": "Label of the district selector."
+  },
+
+  "profileLanguageLabel": "Preferred language",
+  "@profileLanguageLabel": {
+    "description": "Label of the preferred language selector."
+  },
+
+  "profileSaveButton": "Save and continue",
+  "@profileSaveButton": {
+    "description": "Button that saves the profile details."
+  },
+
+  "profileSaved": "Details saved.",
+  "@profileSaved": {
+    "description": "Message shown after profile details were saved."
+  },
+
+  "districtSangli": "Sangli",
+  "@districtSangli": {
+    "description": "Name of Sangli district, Maharashtra."
+  },
+
+  "districtKolhapur": "Kolhapur",
+  "@districtKolhapur": {
+    "description": "Name of Kolhapur district, Maharashtra."
+  },
+
+  "districtSatara": "Satara",
+  "@districtSatara": {
+    "description": "Name of Satara district, Maharashtra."
+  },
+
+  "districtPune": "Pune",
+  "@districtPune": {
+    "description": "Name of Pune district, Maharashtra."
+  },
+
+  "districtSolapur": "Solapur",
+  "@districtSolapur": {
+    "description": "Name of Solapur district, Maharashtra."
+  },
+
+  "roleFarmer": "Farmer",
+  "@roleFarmer": {
+    "description": "Name of the farmer role."
+  },
+
+  "roleServiceProvider": "Service provider",
+  "@roleServiceProvider": {
+    "description": "Name of the service provider role (machinery owner, consultant or drone operator)."
+  },
+
+  "roleFarmerDescription": "Find and book machinery, consultants and drone spraying.",
+  "@roleFarmerDescription": {
+    "description": "Explains what the farmer role is for."
+  },
+
+  "roleServiceProviderDescription": "Offer your machinery, advice or drone spraying to farmers.",
+  "@roleServiceProviderDescription": {
+    "description": "Explains what the service provider role is for."
+  },
+
+  "chooseRoleTitle": "How will you use AgriConnect?",
+  "@chooseRoleTitle": {
+    "description": "Title of the role selection screen."
+  },
+
+  "chooseRoleIntro": "Choose one or both. You can add the other one later.",
+  "@chooseRoleIntro": {
+    "description": "Explanation on the role selection screen."
+  },
+
+  "chooseRoleButton": "Continue",
+  "@chooseRoleButton": {
+    "description": "Button that saves the chosen roles."
+  },
+
+  "homeFarmerMode": "Farmer mode",
+  "@homeFarmerMode": {
+    "description": "Title of the home screen while the farmer role is active."
+  },
+
+  "homeProviderMode": "Provider mode",
+  "@homeProviderMode": {
+    "description": "Title of the home screen while the service provider role is active."
+  },
+
+  "homeWelcome": "Welcome, {name}",
+  "@homeWelcome": {
+    "description": "Greeting on the home screen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ramesh"
+      }
+    }
+  },
+
+  "homeFarmerComingSoon": "Farmer services will appear here soon.",
+  "@homeFarmerComingSoon": {
+    "description": "Temporary text on the farmer home until the services are built."
+  },
+
+  "homeProviderComingSoon": "Your provider tools will appear here soon.",
+  "@homeProviderComingSoon": {
+    "description": "Temporary text on the provider home until the tools are built."
+  },
+
+  "switchModeButton": "Switch to {mode}",
+  "@switchModeButton": {
+    "description": "Button that switches between farmer mode and provider mode. The placeholder is the mode to switch to.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Provider mode"
+      }
+    }
+  },
+
+  "switchedToMode": "Now using {mode}",
+  "@switchedToMode": {
+    "description": "Message after switching mode.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "example": "Farmer mode"
+      }
+    }
+  },
+
+  "accountTitle": "Account",
+  "@accountTitle": {
+    "description": "Title of the account screen and tooltip of the account button."
+  },
+
+  "accountEditProfile": "Edit details",
+  "@accountEditProfile": {
+    "description": "Button that opens the profile details form."
+  },
+
+  "accountRolesTitle": "Your roles",
+  "@accountRolesTitle": {
+    "description": "Heading above the list of the user's roles."
+  },
+
+  "accountActiveMode": "Active mode",
+  "@accountActiveMode": {
+    "description": "Heading above the active mode selector."
+  },
+
+  "accountAddRole": "Also use AgriConnect as: {role}",
+  "@accountAddRole": {
+    "description": "Button that adds the second role to the account.",
+    "placeholders": {
+      "role": {
+        "type": "String",
+        "example": "Service provider"
+      }
+    }
+  },
+
+  "accountRoleAdded": "Added: {role}",
+  "@accountRoleAdded": {
+    "description": "Message after a role was added to the account.",
+    "placeholders": {
+      "role": {
+        "type": "String",
+        "example": "Service provider"
+      }
+    }
+  },
+
+  "signOutButton": "Log out",
+  "@signOutButton": {
+    "description": "Button that logs the user out."
   }
 }

@@ -16,6 +16,7 @@ import 'dart:io';
 
 import 'package:agriconnect/app/app_config.dart';
 import 'package:agriconnect/core/backend/secure_session_storage.dart';
+import 'package:agriconnect/core/backend/pkce_verifier_storage.dart';
 import 'package:agriconnect/core/backend/supabase_bootstrap.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,7 +55,10 @@ void main() {
         '--dart-define-from-file=config/supabase.dev.local.json',
       );
     }
-    await initializeSupabase(config);
+    await initializeSupabase(
+      config,
+      pkceStorage: PkceVerifierStorage(environment: config.environment),
+    );
   });
 
   test('1. configuration targets the development project', () {

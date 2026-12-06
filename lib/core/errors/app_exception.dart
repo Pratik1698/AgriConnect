@@ -50,3 +50,37 @@ final class ValidationException extends AppException {
 final class UnknownAppException extends AppException {
   const UnknownAppException([super.debugMessage]);
 }
+
+/// Why a sign-in, registration or password action was refused.
+enum AuthFailureReason {
+  /// Email or password is wrong.
+  invalidCredentials,
+
+  /// The account exists but its email address is not confirmed yet.
+  emailNotConfirmed,
+
+  /// An account with this email already exists.
+  emailAlreadyRegistered,
+
+  /// The server rejected the password as too weak.
+  weakPassword,
+
+  /// Too many attempts or emails in a short time.
+  rateLimited,
+
+  /// The new password equals the current one.
+  samePassword,
+
+  /// An email link expired, was already used or was opened on another phone.
+  linkInvalid,
+
+  /// The server does not accept new registrations.
+  signupDisabled,
+}
+
+/// An authentication request was understood but refused.
+final class AuthFailureException extends AppException {
+  const AuthFailureException(this.reason, [super.debugMessage]);
+
+  final AuthFailureReason reason;
+}

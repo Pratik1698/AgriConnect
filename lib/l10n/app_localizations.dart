@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get commonRetry;
 
+  /// Button label to save changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
   /// Screen-reader label and text shown while content is loading.
   ///
   /// In en, this message translates to:
@@ -175,6 +181,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are offline. Some features will not work until you reconnect.'**
   String get offlineBanner;
+
+  /// Tooltip and screen-reader label of the button that switches between English and Marathi.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get languageSwitchTooltip;
+
+  /// Name of the English language, always written in English so English readers can find it.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Name of the Marathi language, always written in Marathi so Marathi readers can find it.
+  ///
+  /// In en, this message translates to:
+  /// **'मराठी'**
+  String get languageMarathi;
+
+  /// Label of the email address field on login, registration and password reset screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// Label of the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// Label of the field where the user types the new password a second time.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// Tooltip and screen-reader label of the eye button that makes the password visible.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// Tooltip and screen-reader label of the eye button that hides the password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// Helper text under a new-password field explaining the password rules.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters, with a letter and a number.'**
+  String get authPasswordRules;
+
+  /// Title of the login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginTitle;
+
+  /// Button that logs the user in with email and password.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginButton;
+
+  /// Button on the login screen that opens the registration screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New to AgriConnect? Create an account'**
+  String get loginCreateAccount;
+
+  /// Button on the login screen that opens the password reset screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// Title of the registration screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerTitle;
+
+  /// Button that creates a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerButton;
+
+  /// Button on the registration screen that goes back to the login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get registerHaveAccount;
+
+  /// Title of the screen shown after registration when the email address must be confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkEmailTitle;
+
+  /// Explains that a confirmation email was sent. Must not reveal whether an account already existed.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a confirmation link to {email}. Open it, then log in here. If you already have an account, just log in.'**
+  String checkEmailBody(String email);
+
+  /// Button that sends the confirmation email again.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the email again'**
+  String get checkEmailResend;
+
+  /// Message shown after the confirmation email was sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent again.'**
+  String get checkEmailResent;
+
+  /// Button that returns to the login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogin;
+
+  /// Title of the forgot-password screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get forgotTitle;
+
+  /// Explanation on the forgot-password screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email. We will send you a link to set a new password.'**
+  String get forgotBody;
+
+  /// Button that sends the password reset email.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get forgotButton;
+
+  /// Shown after requesting a reset email. Must not reveal whether the account exists.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for {email}, a reset link is on its way. Open it on this phone.'**
+  String forgotSent(String email);
+
+  /// Title of the screen opened from the password reset email.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get resetTitle;
+
+  /// Label of the new password field.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetNewPasswordLabel;
+
+  /// Button that saves the new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new password'**
+  String get resetButton;
+
+  /// Message shown on the login screen after the password was changed and the user was signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been changed. Please log in with your new password.'**
+  String get resetSuccess;
+
+  /// Validation message when the email field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email.'**
+  String get validationEmailRequired;
+
+  /// Validation message when the email address is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get validationEmailInvalid;
+
+  /// Validation message when the password field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get validationPasswordRequired;
+
+  /// Validation message when a new password does not meet the rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters, including a letter and a number.'**
+  String get validationPasswordWeak;
+
+  /// Validation message when the two password fields differ.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get validationPasswordMismatch;
+
+  /// Validation message when the name field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get validationNameRequired;
+
+  /// Validation message when the name is longer than 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 80 characters or fewer.'**
+  String get validationNameTooLong;
+
+  /// Validation message when no district is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district.'**
+  String get validationDistrictRequired;
+
+  /// Message when the user tries to continue without choosing farmer or service provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one option.'**
+  String get validationRoleRequired;
+
+  /// Error when login fails because the email or password is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is incorrect.'**
+  String get authErrorInvalidCredentials;
+
+  /// Error when the user tries to log in before confirming the email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your email first. Check your inbox for the link.'**
+  String get authErrorEmailNotConfirmed;
+
+  /// Error when registering with an email that already has an account.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Please log in.'**
+  String get authErrorEmailInUse;
+
+  /// Error when the server rejects a password as too weak.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too weak. Please choose a stronger one.'**
+  String get authErrorWeakPassword;
+
+  /// Error when too many requests or emails were sent in a short time.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get authErrorRateLimited;
+
+  /// Error when the new password equals the old one.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password that is different from your current one.'**
+  String get authErrorSamePassword;
+
+  /// Error when an email link (confirmation or password reset) cannot be used.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired or was already used. Please request a new one.'**
+  String get authErrorLinkInvalid;
+
+  /// Error when the server does not accept new registrations.
+  ///
+  /// In en, this message translates to:
+  /// **'New accounts cannot be created right now.'**
+  String get authErrorSignupDisabled;
+
+  /// Title of the screen where the user enters or edits profile details.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get profileTitle;
+
+  /// Short introduction on the profile details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us a little about yourself.'**
+  String get profileIntro;
+
+  /// Label of the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get profileNameLabel;
+
+  /// Label of the district selector.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get profileDistrictLabel;
+
+  /// Label of the preferred language selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred language'**
+  String get profileLanguageLabel;
+
+  /// Button that saves the profile details.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get profileSaveButton;
+
+  /// Message shown after profile details were saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Details saved.'**
+  String get profileSaved;
+
+  /// Name of Sangli district, Maharashtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Sangli'**
+  String get districtSangli;
+
+  /// Name of Kolhapur district, Maharashtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Kolhapur'**
+  String get districtKolhapur;
+
+  /// Name of Satara district, Maharashtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Satara'**
+  String get districtSatara;
+
+  /// Name of Pune district, Maharashtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Pune'**
+  String get districtPune;
+
+  /// Name of Solapur district, Maharashtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Solapur'**
+  String get districtSolapur;
+
+  /// Name of the farmer role.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer'**
+  String get roleFarmer;
+
+  /// Name of the service provider role (machinery owner, consultant or drone operator).
+  ///
+  /// In en, this message translates to:
+  /// **'Service provider'**
+  String get roleServiceProvider;
+
+  /// Explains what the farmer role is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and book machinery, consultants and drone spraying.'**
+  String get roleFarmerDescription;
+
+  /// Explains what the service provider role is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer your machinery, advice or drone spraying to farmers.'**
+  String get roleServiceProviderDescription;
+
+  /// Title of the role selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use AgriConnect?'**
+  String get chooseRoleTitle;
+
+  /// Explanation on the role selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or both. You can add the other one later.'**
+  String get chooseRoleIntro;
+
+  /// Button that saves the chosen roles.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get chooseRoleButton;
+
+  /// Title of the home screen while the farmer role is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer mode'**
+  String get homeFarmerMode;
+
+  /// Title of the home screen while the service provider role is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider mode'**
+  String get homeProviderMode;
+
+  /// Greeting on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String homeWelcome(String name);
+
+  /// Temporary text on the farmer home until the services are built.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer services will appear here soon.'**
+  String get homeFarmerComingSoon;
+
+  /// Temporary text on the provider home until the tools are built.
+  ///
+  /// In en, this message translates to:
+  /// **'Your provider tools will appear here soon.'**
+  String get homeProviderComingSoon;
+
+  /// Button that switches between farmer mode and provider mode. The placeholder is the mode to switch to.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to {mode}'**
+  String switchModeButton(String mode);
+
+  /// Message after switching mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Now using {mode}'**
+  String switchedToMode(String mode);
+
+  /// Title of the account screen and tooltip of the account button.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// Button that opens the profile details form.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get accountEditProfile;
+
+  /// Heading above the list of the user's roles.
+  ///
+  /// In en, this message translates to:
+  /// **'Your roles'**
+  String get accountRolesTitle;
+
+  /// Heading above the active mode selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Active mode'**
+  String get accountActiveMode;
+
+  /// Button that adds the second role to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Also use AgriConnect as: {role}'**
+  String accountAddRole(String role);
+
+  /// Message after a role was added to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {role}'**
+  String accountRoleAdded(String role);
+
+  /// Button that logs the user out.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get signOutButton;
 }
 
 class _AppLocalizationsDelegate
